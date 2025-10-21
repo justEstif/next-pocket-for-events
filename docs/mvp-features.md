@@ -14,7 +14,7 @@
 
 **3. User Management**
 
-- Sign up / Login (use something like Firebase Auth or Auth0 to save time)
+- Sign up / Login (email/username)
 - Each user has their own private event collection
 
 **4. Reminders**
@@ -24,20 +24,12 @@
 
 ## Tech Stack Recommendation
 
-**Frontend:**
+Use context7 to research
+Use the shadcn mcp
 
-- React + React Router
-- A calendar library like `react-big-calendar` or `FullCalendar`
-- Tailwind CSS for quick styling
-
-**Backend:**
-
-- Firebase (easiest all-in-one: auth, database, hosting)
-- OR Node.js + Express + PostgreSQL if you want more control
-
-**Hosting:**
-
-- Vercel or Netlify (free tier, easy deployment)
+- next.js
+- betterauth(just email+password fow now)
+- podman + postgresql + drizzle
 
 ## 3-Week Build Timeline
 

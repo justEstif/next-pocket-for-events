@@ -1,3 +1,39 @@
 [tools]
 "node" = "lts"
 "pnpm" = "latest"
+
+[env]
+# Database
+DATABASE_URL = "postgresql://user:password@localhost:5432/pocket_events"
+
+# Better Auth
+BETTER_AUTH_SECRET = "your-secret-key-here"
+BETTER_AUTH_URL = "http://localhost:3000"
+
+# MinIO
+MINIO_ROOT_USER = "minioadmin"
+MINIO_ROOT_PASSWORD = "minioadmin"
+MINIO_ENDPOINT = "localhost"
+MINIO_PORT = "9000"
+MINIO_BUCKET = "events"
+MINIO_USE_SSL = "false"
+
+# Email (Nodemailer with Gmail)
+SMTP_HOST = "smtp.gmail.com"
+SMTP_PORT = "587"
+SMTP_USER = "your-email@gmail.com"
+SMTP_PASSWORD = "your-app-password"
+SMTP_FROM_NAME = "Pocket for Events"
+SMTP_FROM_EMAIL = "your-email@gmail.com"
+
+# Cron
+CRON_SECRET = "your-cron-secret-key"
+
+
+[tasks."db.migrate"]
+description = "Run database migrations"
+run = "pnpm drizzle-kit push:pg"
+
+[tasks.dev]
+description = "Start development server"
+run = "pnpm dev"

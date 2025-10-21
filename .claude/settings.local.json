@@ -1,0 +1,5 @@
+{
+  "permissions": {},
+  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": ["shadcn"]
+}

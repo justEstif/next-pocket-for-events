@@ -1,102 +1,178 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { useSession } from "@/lib/auth-client";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+
+export default function LandingPage() {
+  const router = useRouter();
+  const { data: session, isPending } = useSession();
+
+  useEffect(() => {
+    // If user is logged in, redirect to dashboard
+    if (session && !isPending) {
+      router.replace("/dashboard");
+    }
+  }, [session, isPending, router]);
+
+  if (isPending) {
+    return <div className="text-center py-12">Loading...</div>;
+  }
+
+  if (session) {
+    return null; // Redirect in progress
+  }
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div className="min-h-screen flex flex-col">
+      {/* Header */}
+      <header className="bg-primary text-primary-foreground">
+        <div className="container max-w-6xl mx-auto px-4 py-6">
+          <h1 className="text-3xl font-bold">Pocket for Events</h1>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+      </header>
+
+      {/* Hero Section */}
+      <section className="flex-1 container max-w-6xl mx-auto px-4 py-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+          <div className="space-y-6">
+            <h2 className="text-4xl font-bold">Never Miss an Event Again</h2>
+            <p className="text-lg text-muted-foreground">
+              Save events from Instagram, texts, emails, and everywhere else in one place.
+              Get reminded, stay organized, never forget.
+            </p>
+            <div className="flex gap-4">
+              <Link href="/signup">
+                <Button size="lg">Get Started</Button>
+              </Link>
+              <Link href="/login">
+                <Button size="lg" variant="outline">Sign In</Button>
+              </Link>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4">
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">📝 Create Events</CardTitle>
+                <CardDescription>
+                  Add event details: title, date, location, and optional image
+                </CardDescription>
+              </CardHeader>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">🗓️ View Calendar</CardTitle>
+                <CardDescription>
+                  See all your events in a beautiful month view
+                </CardDescription>
+              </CardHeader>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">🔔 Get Reminders</CardTitle>
+                <CardDescription>
+                  Receive reminders 1 day before your events
+                </CardDescription>
+              </CardHeader>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">🖼️ Store Flyers</CardTitle>
+                <CardDescription>
+                  Upload event images and screenshots for reference
+                </CardDescription>
+              </CardHeader>
+            </Card>
+          </div>
+        </div>
+
+        {/* Features */}
+        <section className="mt-20 space-y-8">
+          <h2 className="text-3xl font-bold text-center">Features</h2>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <Card>
+              <CardContent className="pt-6 space-y-4">
+                <h3 className="text-xl font-semibold">Dashboard</h3>
+                <p className="text-muted-foreground">
+                  View your upcoming and past events at a glance
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardContent className="pt-6 space-y-4">
+                <h3 className="text-xl font-semibold">Calendar View</h3>
+                <p className="text-muted-foreground">
+                  Navigate months and click dates to see your events
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardContent className="pt-6 space-y-4">
+                <h3 className="text-xl font-semibold">Email Reminders</h3>
+                <p className="text-muted-foreground">
+                  Get notified the day before each event
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardContent className="pt-6 space-y-4">
+                <h3 className="text-xl font-semibold">Image Storage</h3>
+                <p className="text-muted-foreground">
+                  Upload and store event flyers and screenshots
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardContent className="pt-6 space-y-4">
+                <h3 className="text-xl font-semibold">Private & Secure</h3>
+                <p className="text-muted-foreground">
+                  Your events are private to your account
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardContent className="pt-6 space-y-4">
+                <h3 className="text-xl font-semibold">Mobile Friendly</h3>
+                <p className="text-muted-foreground">
+                  Works great on phones and tablets
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        </section>
+
+        {/* CTA */}
+        <section className="mt-20 text-center space-y-6">
+          <h2 className="text-3xl font-bold">Ready to get organized?</h2>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            Sign up now and start tracking all your events in one place.
+          </p>
+          <Link href="/signup">
+            <Button size="lg" className="px-8">
+              Create Your Account
+            </Button>
+          </Link>
+        </section>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-muted py-8">
+        <div className="container max-w-6xl mx-auto px-4 text-center text-muted-foreground text-sm">
+          <p>Pocket for Events &copy; 2024. Never miss an event again.</p>
+        </div>
       </footer>
     </div>
   );
